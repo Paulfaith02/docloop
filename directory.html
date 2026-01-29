@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - Find Doctors</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="directory-container">
+        <!-- BACK BUTTON -->
+        <button class="back-btn" onclick="backToChat()"><i class="fas fa-chevron-left"></i> Back to Chat</button>
+
+        <!-- DIRECTORY HEADER -->
+        <div class="directory-header">
+            <h1><i class="fas fa-hospital"></i> Find Medical Professionals</h1>
+            <p>Connect with doctors and healthcare professionals using the platform</p>
+        </div>
+
+        <!-- SEARCH & FILTERS SECTION -->
+        <div class="search-filters-section">
+            <!-- SEARCH BAR -->
+                <div class="search-bar-large">
+                <input 
+                    type="text" 
+                    id="doctorSearch"
+                    placeholder="Search by name or specialization..."
+                    onkeyup="filterDoctors()"
+                >
+                <button class="search-btn" title="Search Doctors"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- FILTERS ROW -->
+            <div class="filters-row">
+                <!-- COUNTRY FILTER -->
+                <!-- CONNECTS TO: Backend location database -->
+                <!-- HOW IT WORKS: Selecting a country shows you doctors in that country -->
+                <div class="filter-group">
+                    <label for="filterCountry">Country</label>
+                    <select id="filterCountry" onchange="updateStateFilter()" title="Filter by Country">
+                        <option value="">All Countries</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="India">India</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Brazil">Brazil</option>
+                    </select>
+                </div>
+
+                <!-- STATE FILTER -->
+                <!-- SHOWS: States within the selected country -->
+                <!-- HOW IT WORKS: You can narrow down your search by state to find nearby doctors -->
+                <div class="filter-group">
+                    <label for="filterState">State/Province</label>
+                    <select id="filterState" onchange="updateCityFilter()" title="Filter by State/Province">
+                        <option value="">All States</option>
+                    </select>
+                </div>
+
+                <!-- CITY FILTER -->
+                <!-- IMPORTANT: This filters by city within the state -->
+                <!-- HOW IT WORKS: Find doctors in your specific city for convenience -->
+                <div class="filter-group">
+                    <label for="filterCity">City</label>
+                    <select id="filterCity" onchange="filterDoctors()" title="Filter by City">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+
+                <!-- SPECIALIZATION FILTER -->
+                <div class="filter-group">
+                    <label for="filterSpecialization">Specialization</label>
+                    <select id="filterSpecialization" onchange="filterDoctors()" title="Filter by Specialization">
+                        <option value="">All Specializations</option>
+                        <option value="general">General Medicine</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="neurology">Neurology</option>
+                        <option value="dermatology">Dermatology</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="psychiatry">Psychiatry</option>
+                        <option value="orthopedics">Orthopedics</option>
+                    </select>
+                </div>
+
+                <!-- RATING FILTER -->
+                <div class="filter-group">
+                    <label for="filterRating">Minimum Rating</label>
+                    <select id="filterRating" onchange="filterDoctors()" title="Filter by Rating">
+                        <option value="">Any Rating</option>
+                        <option value="4.5">4.5+ <i class="fas fa-star"></i></option>
+                        <option value="4">4.0+ <i class="fas fa-star"></i></option>
+                        <option value="3.5">3.5+ <i class="fas fa-star"></i></option>
+                    </select>
+                </div>
+
+                <!-- AVAILABILITY FILTER -->
+                <div class="filter-group">
+                    <label for="filterAvailability">Availability</label>
+                    <select id="filterAvailability" onchange="filterDoctors()" title="Filter by Availability">
+                        <option value="">Any Time</option>
+                        <option value="available">Available Now</option>
+                        <option value="telemedicine">Telemedicine Only</option>
+                        <option value="inperson">In-Person Only</option>
+                    </select>
+                </div>
+
+                <!-- CLEAR FILTERS BUTTON -->
+                <button class="clear-filters-btn" onclick="clearAllFilters()">
+                    <i class="fas fa-sync-alt"></i> Clear Filters
+                </button>
+            </div>
+
+            <!-- ACTIVE FILTERS DISPLAY -->
+            <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <!-- DOCTORS GRID -->
+        <div class="doctors-grid" id="doctorsGrid">
+            <!-- DOCTOR CARD 1 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. O</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Olabiwonnu</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Medical Doctor</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <!-- LOCATION -->
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> San Francisco, California, USA</p>
+                    
+                    <!-- SPECIALIZATION -->
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">General Medicine</span>
+                        <span class="specialty-badge">Preventive Care</span>
+                    </p>
+
+                    <!-- EXPERIENCE -->
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 12 years experience</p>
+
+                    <!-- RATING -->
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.8/5.0 (245 reviews)</p>
+
+                    <!-- CONSULTATION FEE -->
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $50 per consultation</p>
+
+                    <!-- STATUS BADGE -->
+                    <!-- SHOWS: Whether they are currently online and actively using the platform -->
+                    <!-- HOW IT WORKS: Only shows doctors who are currently active on the platform -->
+                    <div class="status-badges">
+                        <span class="badge online"><i class="fas fa-circle"></i> Online</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+
+                    <!-- AVAILABLE SERVICES -->
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="Voice Calls"><i class="fas fa-phone"></i></span>
+                        <span class="service-icon" title="In-Person"><i class="fas fa-hospital"></i></span>
+                        <span class="service-icon" title="Prescription"><i class="fas fa-pills"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <!-- MESSAGE BUTTON -->
+                    <!-- CONNECTS TO: Chat system -->
+                    <!-- HOW IT WORKS: Click to start a chat conversation with this doctor -->
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(1)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+
+                    <!-- VIEW PROFILE BUTTON -->
+                    <!-- NAVIGATES TO: profile.html with this doctor's full information -->
+                    <button class="card-btn" onclick="viewDoctorProfile(1)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOCTOR CARD 2 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. B</span>
+                        <!-- NO online status = offline -->
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Beloved</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Cardiologist</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> Los Angeles, California, USA</p>
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">Cardiology</span>
+                        <span class="specialty-badge">Hypertension</span>
+                    </p>
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 18 years experience</p>
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.9/5.0 (312 reviews)</p>
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $75 per consultation</p>
+                    <div class="status-badges">
+                        <span class="badge offline"><i class="fas fa-circle"></i> Offline • Last seen 30 mins ago</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="Voice Calls"><i class="fas fa-phone"></i></span>
+                        <span class="service-icon" title="In-Person"><i class="fas fa-hospital"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(2)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+                    <button class="card-btn" onclick="viewDoctorProfile(2)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOCTOR CARD 3 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. P</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Paulfaith</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Pediatrician</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> New York, New York, USA</p>
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">Pediatrics</span>
+                        <span class="specialty-badge">Child Health</span>
+                    </p>
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 8 years experience</p>
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.7/5.0 (189 reviews)</p>
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $40 per consultation</p>
+                    <div class="status-badges">
+                        <span class="badge online"><i class="fas fa-circle"></i> Online</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="Voice Calls"><i class="fas fa-phone"></i></span>
+                        <span class="service-icon" title="In-Person"><i class="fas fa-hospital"></i></span>
+                        <span class="service-icon" title="Prescription"><i class="fas fa-pills"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(3)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+                    <button class="card-btn" onclick="viewDoctorProfile(3)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOCTOR CARD 4 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. M</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Mobolaji</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Neurologist</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> Boston, Massachusetts, USA</p>
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">Neurology</span>
+                        <span class="specialty-badge">Migraine Treatment</span>
+                    </p>
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 15 years experience</p>
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.8/5.0 (267 reviews)</p>
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $65 per consultation</p>
+                    <div class="status-badges">
+                        <span class="badge online"><i class="fas fa-circle"></i> Online</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="Voice Calls"><i class="fas fa-phone"></i></span>
+                        <span class="service-icon" title="Prescription"><i class="fas fa-pills"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(4)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+                    <button class="card-btn" onclick="viewDoctorProfile(4)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOCTOR CARD 5 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. L</span>
+                        <!-- OFFLINE -->
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Layomi</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Psychiatrist</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> Seattle, Washington, USA</p>
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">Psychiatry</span>
+                        <span class="specialty-badge">Mental Health</span>
+                    </p>
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 10 years experience</p>
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.6/5.0 (201 reviews)</p>
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $55 per consultation</p>
+                    <div class="status-badges">
+                        <span class="badge offline"><i class="fas fa-circle"></i> Offline • Last seen 2 hours ago</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="Voice Calls"><i class="fas fa-phone"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(5)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+                    <button class="card-btn" onclick="viewDoctorProfile(5)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOCTOR CARD 6 -->
+            <div class="doctor-card">
+                <div class="doctor-card-header">
+                    <div class="doctor-avatar">
+                        <span class="avatar-text large">Dr. H</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="doctor-quick-info">
+                        <h3>Dr. Heritage</h3>
+                        <p class="doctor-profession"><i class="fas fa-user-md"></i> Orthopedic Surgeon</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card-body">
+                    <p class="doctor-location"><i class="fas fa-map-marker-alt"></i> Chicago, Illinois, USA</p>
+                    <p class="doctor-specialty">
+                        <strong>Specializations:</strong>
+                        <span class="specialty-badge">Orthopedics</span>
+                        <span class="specialty-badge">Sports Medicine</span>
+                    </p>
+                    <p class="doctor-experience"><i class="fas fa-briefcase"></i> 20 years experience</p>
+                    <p class="doctor-rating"><i class="fas fa-star"></i> 4.9/5.0 (298 reviews)</p>
+                    <p class="doctor-fee"><i class="fas fa-dollar-sign"></i> $80 per consultation</p>
+                    <div class="status-badges">
+                        <span class="badge online"><i class="fas fa-circle"></i> Online</span>
+                        <span class="badge verified"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="available-services">
+                        <span class="service-icon" title="Video Calls"><i class="fas fa-video"></i></span>
+                        <span class="service-icon" title="In-Person"><i class="fas fa-hospital"></i></span>
+                        <span class="service-icon" title="Prescription"><i class="fas fa-pills"></i></span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <button class="card-btn primary-btn" onclick="startChatWithDoctor(6)">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+                    <button class="card-btn" onclick="viewDoctorProfile(6)">
+                        <i class="fas fa-eye"></i> View Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NO RESULTS MESSAGE -->
+        <div class="no-results hidden" id="noResults">
+            <p><i class="fas fa-search"></i> No doctors found matching your criteria</p>
+            <p>Try adjusting your filters or search terms</p>
+            <button class="btn" onclick="clearAllFilters()">Reset Filters</button>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button class="page-btn" onclick="previousPage()"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+            <button class="page-btn" onclick="nextPage()">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

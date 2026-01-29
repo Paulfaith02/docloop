@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - Health Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="health-app-container">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="health-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>Health Tracker</h2>
+            </div>
+
+            <nav class="health-nav">
+                <button class="nav-btn active" onclick="switchHealthTab('overview')">
+                    <i class="fas fa-chart-line"></i> Overview
+                </button>
+                <button class="nav-btn" onclick="switchHealthTab('vitals')">
+                    <i class="fas fa-heartbeat"></i> Vitals
+                </button>
+                <button class="nav-btn" onclick="switchHealthTab('medications')">
+                    <i class="fas fa-pills"></i> Medications
+                </button>
+                <button class="nav-btn" onclick="switchHealthTab('appointments')">
+                    <i class="fas fa-calendar"></i> Appointments
+                </button>
+                <button class="nav-btn" onclick="switchHealthTab('history')">
+                    <i class="fas fa-list"></i> Medical History
+                </button>
+                <button class="nav-btn" onclick="switchHealthTab('reports')">
+                    <i class="fas fa-file-alt"></i> Reports
+                </button>
+            </nav>
+
+            <!-- QUICK ACTIONS -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="openAddVital()">
+                    <i class="fas fa-plus"></i> Log Vital Sign
+                </button>
+                <button class="action-btn" onclick="openScheduleAppointment()">
+                    <i class="fas fa-calendar-plus"></i> Schedule Visit
+                </button>
+            </div>
+
+            <!-- BACK TO CHAT -->
+            <button class="back-to-chat-btn" onclick="backToChat()">
+                ← Back to Messages
+            </button>
+        </aside>
+
+        <!-- MAIN HEALTH CONTENT AREA -->
+        <main class="health-content">
+            <!-- TAB 1: OVERVIEW -->
+            <!-- SHOWS: Your overall health status, summary of recent vitals, upcoming appointments -->
+            <section class="health-tab active" id="overviewTab">
+                <div class="tab-header">
+                    <h1>Health Overview</h1>
+                    <p>Last updated: Today at 2:30 PM</p>
+                </div>
+
+                <!-- HEALTH SCORE CARD -->
+                <div class="health-cards-grid">
+                    <div class="health-card primary">
+                        <div class="card-icon"><i class="fas fa-heart"></i></div>
+                        <div class="card-content">
+                            <h3>Overall Health Score</h3>
+                            <p class="card-value">82/100</p>
+                            <p class="card-status good">Good <i class="fas fa-check"></i></p>
+                        </div>
+                    </div>
+
+                    <!-- RECENT VITALS SUMMARY -->
+                    <div class="health-card">
+                        <div class="card-icon"><i class="fas fa-thermometer-half"></i></div>
+                        <div class="card-content">
+                            <h3>Latest Temperature</h3>
+                            <p class="card-value">98.6°F</p>
+                            <p class="card-status">Normal</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="card-icon"><i class="fas fa-heart"></i></div>
+                        <div class="card-content">
+                            <h3>Blood Pressure</h3>
+                            <p class="card-value">120/80</p>
+                            <p class="card-status good"><i class="fas fa-check-circle"></i> Normal</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="card-icon"><i class="fas fa-weight"></i></div>
+                        <div class="card-content">
+                            <h3>Weight</h3>
+                            <p class="card-value">72 kg</p>
+                            <p class="card-status">BMI: 24.5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPCOMING APPOINTMENTS -->
+                <div class="section-box">
+                    <i class="fas fa-calendar"></i>
+                    <h2>Upcoming Appointments</h2>
+                    <div class="appointments-list">
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h3>Follow-up with Dr. Sarah Smith</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Location: Medical Center - Room 301</p>
+                                <p><i class="fas fa-clock"></i> January 28, 2026 at 3:00 PM</p>
+                                <p>Type: General Checkup</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="small-btn" onclick="joinVideoCall()">Join Video</button>
+                                <button class="small-btn cancel-btn" onclick="cancelAppointment()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h3>Lab Tests Review</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Location: Lab Center</p>
+                                <p><i class="fas fa-clock"></i> February 2, 2026 at 10:00 AM</p>
+                                <p>Type: Blood Work Review</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="small-btn" onclick="viewDetails()">Details</button>
+                                <button class="small-btn cancel-btn" onclick="cancelAppointment()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="section-box">
+                    <i class="fas fa-note-medical"></i>
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fas fa-pills"></i></span>
+                            <div class="activity-text">
+                                <p>Added medication: Lisinopril</p>
+                                <small>Today at 1:45 PM</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fas fa-chart-bar"></i></span>
+                            <div class="activity-text">
+                                <p>Logged vital signs</p>
+                                <small>Today at 12:00 PM</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fas fa-list"></i></span>
+                            <div class="activity-text">
+                                <p>Updated medical history</p>
+                                <small>Yesterday at 9:30 AM</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: VITALS -->
+            <!-- SHOWS: Blood pressure, temperature, heart rate, oxygen level, weight tracking -->
+            <section class="health-tab hidden" id="vitalsTab">
+                <div class="tab-header">
+                    <h1>Vital Signs</h1>
+                    <button class="add-btn" onclick="openAddVital()">+ Add New Vital</button>
+                </div>
+
+                <!-- VITAL SIGNS CARDS -->
+                <div class="vitals-grid">
+                    <!-- BLOOD PRESSURE -->
+                    <div class="vital-card">
+                        <h3>Blood Pressure</h3>
+                        <div class="vital-graph">
+                            <canvas id="bpChart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>120/80 mmHg</strong></p>
+                            <p>Average: <strong>119/79 mmHg</strong></p>
+                            <p class="status-good">Status: Normal <i class="fas fa-check"></i></p>
+                        </div>
+                        <!-- CONNECTS TO: Data analytics backend -->
+                        <!-- HOW IT WORKS: Shows your blood pressure trends over time so you and your doctor can see if it's getting better or worse -->
+                    </div>
+
+                    <!-- HEART RATE -->
+                    <div class="vital-card">
+                        <h3>Heart Rate</h3>
+                        <div class="vital-graph">
+                            <canvas id="hrChart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>72 bpm</strong></p>
+                            <p>Average: <strong>68 bpm</strong></p>
+                            <p class="status-good">Status: Normal <i class="fas fa-check"></i></p>
+                        </div>
+                    </div>
+
+                    <!-- TEMPERATURE -->
+                    <div class="vital-card">
+                        <h3>Temperature</h3>
+                        <div class="vital-graph">
+                            <canvas id="tempChart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>98.6°F</strong></p>
+                            <p>Average: <strong>98.4°F</strong></p>
+                            <p class="status-good">Status: Normal <i class="fas fa-check"></i></p>
+                        </div>
+                    </div>
+
+                    <!-- OXYGEN LEVEL -->
+                    <div class="vital-card">
+                        <h3>Oxygen Level</h3>
+                        <div class="vital-graph">
+                            <canvas id="o2Chart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>98%</strong></p>
+                            <p>Average: <strong>97%</strong></p>
+                            <p class="status-good">Status: Normal ✓</p>
+                        </div>
+                    </div>
+
+                    <!-- WEIGHT TRACKING -->
+                    <div class="vital-card">
+                        <h3>Weight</h3>
+                        <div class="vital-graph">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>72 kg</strong></p>
+                            <p>Change: <strong>-2 kg this month</strong></p>
+                            <p class="status-good">Status: Good <i class="fas fa-check"></i></p>
+                        </div>
+                    </div>
+
+                    <!-- GLUCOSE LEVEL -->
+                    <div class="vital-card">
+                        <h3>Blood Glucose</h3>
+                        <div class="vital-graph">
+                            <canvas id="glucoseChart"></canvas>
+                        </div>
+                        <div class="vital-stats">
+                            <p>Latest: <strong>105 mg/dL</strong></p>
+                            <p>Average: <strong>102 mg/dL</strong></p>
+                            <p class="status-warning">Status: Slightly High</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAILED VITALS LOG -->
+                <div class="section-box">
+                    <h2>Detailed Log</h2>
+                    <table class="vitals-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Blood Pressure</th>
+                                <th>Heart Rate</th>
+                                <th>Temperature</th>
+                                <th>Weight</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Today, 2:30 PM</td>
+                                <td>120/80</td>
+                                <td>72 bpm</td>
+                                <td>98.6°F</td>
+                                <td>72 kg</td>
+                                <td>After workout</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday, 9:00 AM</td>
+                                <td>118/78</td>
+                                <td>65 bpm</td>
+                                <td>98.4°F</td>
+                                <td>72.2 kg</td>
+                                <td>Morning reading</td>
+                            </tr>
+                            <tr>
+                                <td>Jan 24, 7:30 PM</td>
+                                <td>122/82</td>
+                                <td>75 bpm</td>
+                                <td>98.8°F</td>
+                                <td>72.5 kg</td>
+                                <td>Evening check</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 3: MEDICATIONS -->
+            <!-- SHOWS: Current medications, dosage, frequency, reminders -->
+            <section class="health-tab hidden" id="medicationsTab">
+                <div class="tab-header">
+                    <h1>Medications</h1>
+                    <button class="add-btn" onclick="openAddMedication()">+ Add Medication</button>
+                </div>
+
+                <!-- ACTIVE MEDICATIONS -->
+                <div class="section-box">
+                    <h2>Current Medications</h2>
+                    <!-- CONNECTS TO: Medication reminder system -->
+                    <!-- HOW IT WORKS: The system will send you reminders to take your medications at the right time -->
+                    <div class="medications-list">
+                        <div class="medication-card">
+                            <div class="medication-info">
+                                <h3>Lisinopril</h3>
+                                <p><strong>Type:</strong> ACE Inhibitor (Blood Pressure)</p>
+                                <p><strong>Dosage:</strong> 10mg</p>
+                                <p><strong>Frequency:</strong> Once daily in the morning</p>
+                                <p><strong>Prescribed by:</strong> Dr. Sarah Smith</p>
+                                <p><strong>Started:</strong> December 15, 2025</p>
+                            </div>
+                            <div class="medication-actions">
+                                <button class="small-btn" onclick="editMedication()">Edit</button>
+                                <button class="small-btn" onclick="markTaken()"><i class="fas fa-check"></i> Taken</button>
+                                <button class="small-btn danger-btn" onclick="removeMedication()">Remove</button>
+                            </div>
+                        </div>
+
+                        <div class="medication-card">
+                            <div class="medication-info">
+                                <h3>Metformin</h3>
+                                <p><strong>Type:</strong> Diabetes Medication</p>
+                                <p><strong>Dosage:</strong> 500mg</p>
+                                <p><strong>Frequency:</strong> Twice daily with meals</p>
+                                <p><strong>Prescribed by:</strong> Dr. John Doe</p>
+                                <p><strong>Started:</strong> October 1, 2025</p>
+                            </div>
+                            <div class="medication-actions">
+                                <button class="small-btn" onclick="editMedication()">Edit</button>
+                                <button class="small-btn" onclick="markTaken()"><i class="fas fa-check"></i> Taken</button>
+                                <button class="small-btn danger-btn" onclick="removeMedication()">Remove</button>
+                            </div>
+                        </div>
+
+                        <div class="medication-card">
+                            <div class="medication-info">
+                                <h3>Aspirin</h3>
+                                <p><strong>Type:</strong> Pain Reliever / Anti-inflammatory</p>
+                                <p><strong>Dosage:</strong> 81mg</p>
+                                <p><strong>Frequency:</strong> Once daily</p>
+                                <p><strong>Prescribed by:</strong> Dr. Sarah Smith</p>
+                                <p><strong>Started:</strong> January 10, 2026</p>
+                            </div>
+                            <div class="medication-actions">
+                                <button class="small-btn" onclick="editMedication()">Edit</button>
+                                <button class="small-btn" onclick="markTaken()"><i class="fas fa-check"></i> Taken</button>
+                                <button class="small-btn danger-btn" onclick="removeMedication()">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEDICATION HISTORY -->
+                <div class="section-box">
+                    <h2>Medication History</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <p><strong>Stopped:</strong> Vitamin B12 Supplement</p>
+                            <small>Stopped on January 15, 2026</small>
+                        </div>
+                        <div class="history-item">
+                            <p><strong>Stopped:</strong> Antibiotic (Amoxicillin)</p>
+                            <small>Stopped on December 28, 2025</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: APPOINTMENTS -->
+            <!-- SHOWS: All scheduled appointments, past visits, booking new appointments -->
+            <section class="health-tab hidden" id="appointmentsTab">
+                <div class="tab-header">
+                    <h1>Appointments</h1>
+                    <button class="add-btn" onclick="openScheduleAppointment()">+ Schedule New</button>
+                </div>
+
+                <!-- UPCOMING APPOINTMENTS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-calendar"></i> Upcoming Appointments</h2>
+                    <!-- CONNECTS TO: Video call integration -->
+                    <!-- HOW IT WORKS: You can join video appointments directly from here without going to the chat -->
+                    <div class="appointments-list">
+                        <div class="appointment-card upcoming">
+                            <div class="appointment-header">
+                                <h3>Follow-up Consultation</h3>
+                                <span class="appointment-type">General Checkup</span>
+                            </div>
+                            <div class="appointment-details">
+                                <p><i class="fas fa-user-md"></i> <strong>Dr. Sarah Smith</strong></p>
+                                <p><i class="fas fa-map-marker-alt"></i> Medical Center - Room 301</p>
+                                <p><i class="fas fa-calendar-alt"></i> January 28, 2026</p>
+                                <p><i class="fas fa-clock"></i> 3:00 PM - 3:30 PM</p>
+                                <p><i class="fas fa-video"></i> Video Call Available</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="small-btn primary-btn" onclick="joinVideoCall()">Join Video Call</button>
+                                <button class="small-btn" onclick="viewAppointmentDetails()">Details</button>
+                                <button class="small-btn danger-btn" onclick="cancelAppointment()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <div class="appointment-card upcoming">
+                            <div class="appointment-header">
+                                <h3>Lab Work & Test Results Review</h3>
+                                <span class="appointment-type">Lab Work</span>
+                            </div>
+                            <div class="appointment-details">
+                                <p><i class="fas fa-user-md"></i> <strong>Lab Technician - John Davis</strong></p>
+                                <p><i class="fas fa-map-marker-alt"></i> Lab Center, Building B</p>
+                                <p><i class="fas fa-calendar-alt"></i> February 2, 2026</p>
+                                <p><i class="fas fa-clock"></i> 10:00 AM</p>
+                                <p><i class="fas fa-list-check"></i> Blood Work, Urinalysis</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="small-btn" onclick="viewAppointmentDetails()">Details</button>
+                                <button class="small-btn danger-btn" onclick="cancelAppointment()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAST APPOINTMENTS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-history"></i> Past Appointments</h2>
+                    <div class="appointments-list">
+                        <div class="appointment-card past">
+                            <div class="appointment-header">
+                                <h3>Initial Consultation</h3>
+                                <span class="appointment-type completed">Completed</span>
+                            </div>
+                            <div class="appointment-details">
+                                <p><i class="fas fa-user-md"></i> <strong>Dr. Sarah Smith</strong></p>
+                                <p><i class="fas fa-calendar-alt"></i> January 15, 2026</p>
+                                <p><i class="fas fa-clock"></i> 2:00 PM</p>
+                                <p><i class="fas fa-check-circle"></i> Status: Completed</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="small-btn" onclick="viewPastAppointmentDetails()">View Notes</button>
+                                <button class="small-btn" onclick="rescheduleAppointment()">Reschedule</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: MEDICAL HISTORY -->
+            <!-- SHOWS: Allergies, past surgeries, chronic conditions, family history -->
+            <section class="health-tab hidden" id="historyTab">
+                <div class="tab-header">
+                    <h1>Medical History</h1>
+                    <button class="add-btn" onclick="editMedicalHistory()">Edit History</button>
+                </div>
+
+                <!-- ALLERGIES -->
+                <div class="section-box">
+                    <h2><i class="fas fa-exclamation-circle"></i> <!-- ⚠️ --> Allergies</h2>
+                    <!-- IMPORTANT: This information is shared with doctors so they know what NOT to prescribe -->
+                    <!-- HOW IT WORKS: Doctors can see your allergies before prescribing medication -->
+                    <div class="history-info">
+                        <div class="history-item">
+                            <h4>Penicillin</h4>
+                            <p>Reaction: Severe rash</p>
+                            <p>Diagnosed: 1998</p>
+                            <button class="small-btn" onclick="editAllergy()">Edit</button>
+                            <button class="small-btn danger-btn" onclick="removeAllergy()">Remove</button>
+                        </div>
+                        <div class="history-item">
+                            <h4>Shellfish</h4>
+                            <p>Reaction: Anaphylaxis</p>
+                            <p>Diagnosed: 2005</p>
+                            <button class="small-btn" onclick="editAllergy()">Edit</button>
+                            <button class="small-btn danger-btn" onclick="removeAllergy()">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHRONIC CONDITIONS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-capsules"></i> Chronic Conditions</h2>
+                    <div class="history-info">
+                        <div class="history-item">
+                            <h4>Type 2 Diabetes</h4>
+                            <p>Diagnosed: October 2020</p>
+                            <p>Status: Managed with medication</p>
+                            <button class="small-btn" onclick="editCondition()">Edit</button>
+                        </div>
+                        <div class="history-item">
+                            <h4>Hypertension (High Blood Pressure)</h4>
+                            <p>Diagnosed: December 2025</p>
+                            <p>Status: Recently diagnosed, under treatment</p>
+                            <button class="small-btn" onclick="editCondition()">Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAST SURGERIES -->
+                <div class="section-box">
+                    <h2><i class="fas fa-hospital-user"></i> Past Surgeries</h2>
+                    <div class="history-info">
+                        <div class="history-item">
+                            <h4>Appendectomy</h4>
+                            <p>Date: June 2010</p>
+                            <p>Hospital: City General Hospital</p>
+                            <button class="small-btn" onclick="editSurgery()">Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAMILY MEDICAL HISTORY -->
+                <div class="section-box">
+                    <h2><i class="fas fa-people"></i> Family Medical History</h2>
+                    <!-- IMPORTANT: This helps doctors understand genetic risks -->
+                    <!-- HOW IT WORKS: If your family has had certain diseases, you might be at risk too, so doctors watch for it -->
+                    <div class="history-info">
+                        <div class="history-item">
+                            <h4>Father: Heart Disease</h4>
+                            <p>Diagnosed at age: 58</p>
+                            <button class="small-btn" onclick="editFamilyHistory()">Edit</button>
+                        </div>
+                        <div class="history-item">
+                            <h4>Mother: Type 2 Diabetes</h4>
+                            <p>Diagnosed at age: 62</p>
+                            <button class="small-btn" onclick="editFamilyHistory()">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: REPORTS & DOCUMENTS -->
+            <!-- SHOWS: Lab results, medical reports, prescriptions, imaging results -->
+            <section class="health-tab hidden" id="reportsTab">
+                <div class="tab-header">
+                    <h1>Medical Reports & Documents</h1>
+                    <button class="add-btn" onclick="uploadReport()">+ Upload Document</button>
+                </div>
+
+                <!-- LAB RESULTS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-flask"></i> Lab Results</h2>
+                    <!-- CONNECTS TO: Document storage system -->
+                    <!-- HOW IT WORKS: All your test results are stored safely so you and your doctor can review them anytime -->
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-icon"><i class="fas fa-file-image"></i></div>
+                            <div class="document-info">
+                                <h4>Blood Work - Complete Panel</h4>
+                                <p>Date: January 15, 2026</p>
+                                <p>Requested by: Dr. Sarah Smith</p>
+                            </div>
+                            <div class="document-actions">
+                                <button class="small-btn" onclick="viewDocument()">View</button>
+                                <button class="small-btn" onclick="downloadDocument()">📥 Download</button>
+                                <button class="small-btn" onclick="shareDocument()">📤 Share</button>
+                            </div>
+                        </div>
+
+                        <div class="document-item">
+                            <div class="document-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="document-info">
+                                <h4>Urinalysis Report</h4>
+                                <p>Date: January 15, 2026</p>
+                                <p>Status: Normal</p>
+                            </div>
+                            <div class="document-actions">
+                                <button class="small-btn" onclick="viewDocument()">View</button>
+                                <button class="small-btn" onclick="downloadDocument()">📥 Download</button>
+                                <button class="small-btn" onclick="shareDocument()">📤 Share</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMAGING RESULTS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-image"></i> Imaging Results</h2>
+                    <div class="documents">
+                        <div class="document-item">
+                            <div class="document-icon"><i class="fas fa-file-image"></i></div>
+                            <div class="document-info">
+                                <h4>Chest X-Ray</h4>
+                                <p>Date: December 20, 2025</p>
+                                <p>Radiologist: Dr. James Wilson</p>
+                            </div>
+                            <div class="document-actions">
+                                <button class="small-btn" onclick="viewDocument()">View</button>
+                                <button class="small-btn" onclick="downloadDocument()">📥 Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRESCRIPTIONS -->
+                <div class="section-box">
+                    <h2><i class="fas fa-prescription-bottle"></i> Prescriptions</h2>
+                    <div class="documents">
+                        <div class="document-item">
+                            <div class="document-icon"><i class="fas fa-file-prescription"></i></div>
+                            <div class="document-info">
+                                <h4>Prescription: Lisinopril</h4>
+                                <p>Date: December 15, 2025</p>
+                                <p>Prescribed by: Dr. paulfaith</p>
+                                <p>Status: Active</p>
+                            </div>
+                            <div class="document-actions">
+                                <button class="small-btn" onclick="viewDocument()">View</button>
+                                <button class="small-btn" onclick="downloadDocument()">📥 Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEDICAL CERTIFICATES -->
+                <div class="section-box">
+                    <h2><i class="fas fa-certificate"></i> Medical Certificates</h2>
+                    <div class="documents">
+                        <div class="document-item">
+                            <div class="document-icon"><i class="fas fa-award"></i></div>
+                            <div class="document-info">
+                                <h4>Fitness Certificate</h4>
+                                <p>Date: December 10, 2025</p>
+                                <p>Valid Until: December 10, 2026</p>
+                            </div>
+                            <div class="document-actions">
+                                <button class="small-btn" onclick="viewDocument()">View</button>
+                                <button class="small-btn" onclick="downloadDocument()">📥 Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ADD VITAL MODAL -->
+    <div class="modal hidden" id="addVitalModal">
+        <div class="modal-content">
+            <h3>Log Vital Signs</h3>
+            <form onsubmit="saveVital(event)">
+                <div class="input-group">
+                    <label for="vitalType">Vital Type</label>
+                    <select id="vitalType" required title="Select Vital Type">
+                        <option>Blood Pressure (mmHg)</option>
+                        <option>Heart Rate (bpm)</option>
+                        <option>Temperature (°F)</option>
+                        <option>Weight (kg)</option>
+                        <option>Oxygen Level (%)</option>
+                        <option>Blood Glucose (mg/dL)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Value</label>
+                    <input type="text" placeholder="Enter measurement" required>
+                </div>
+                <div class="input-group">
+                    <label>Notes</label>
+                    <textarea placeholder="Add any notes..."></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn">Save Vital</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="closeModal('addVitalModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD MEDICATION MODAL -->
+    <div class="modal hidden" id="addMedicationModal">
+        <div class="modal-content">
+            <h3>Add Medication</h3>
+            <form onsubmit="saveMedication(event)">
+                <div class="input-group">
+                    <label>Medication Name</label>
+                    <input type="text" placeholder="e.g., Aspirin" required>
+                </div>
+                <div class="input-group">
+                    <label>Dosage</label>
+                    <input type="text" placeholder="e.g., 500mg" required>
+                </div>
+                <div class="input-group">
+                    <label for="frequency">Frequency</label>
+                    <select id="frequency" required title="Select Frequency">
+                        <option>Once daily</option>
+                        <option>Twice daily</option>
+                        <option>Three times daily</option>
+                        <option>Every 4 hours</option>
+                        <option>As needed</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Prescribed by</label>
+                    <input type="text" placeholder="Doctor name">
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn">Add Medication</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="closeModal('addMedicationModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCHEDULE APPOINTMENT MODAL -->
+    <div class="modal hidden" id="scheduleAppointmentModal">
+        <div class="modal-content">
+            <h3>Schedule Appointment</h3>
+            <!-- CONNECTS TO: Calendar and appointment booking system -->
+            <!-- HOW IT WORKS: You can pick a doctor and a time, and they get a request to approve the appointment -->
+            <form onsubmit="scheduleAppointment(event)">
+                <div class="input-group">
+                    <label for="selectDoctor">Select Doctor</label>
+                    <select id="selectDoctor" required title="Select Doctor">
+                        <option>Dr. paulfaith</option>
+                        <option>Dr. Heritage</option>
+                        <option>Dr. Layomi</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input type="date" id="appointmentDate" required title="Select Date">
+                </div>
+                <div class="input-group">
+                    <label for="appointmentTime">Appointment Time</label>
+                    <input type="time" id="appointmentTime" required title="Select Time">
+                </div>
+                <div class="input-group">
+                    <label>Reason for Visit</label>
+                    <textarea placeholder="Briefly describe why you need to see the doctor..." required></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn">Schedule</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="closeModal('scheduleAppointmentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <!-- SHOWS: Chat, Health, and Settings tabs on mobile screens -->
+    <!-- HIDDEN: On laptop/tablet screens -->
+    <nav class="mobile-bottom-nav">
+        <button class="nav-btn" onclick="navigateTo('chat')" title="Messages">
+            <i class="fas fa-comments"></i>
+
+            <span>Messages</span>
+        </button>
+        <button class="nav-btn active" onclick="navigateTo('health')" title="Health">
+            <i class="fas fa-heart"></i>
+            <!-- ❤️ -->
+            <span>Health</span>
+        </button>
+        <button class="nav-btn" onclick="navigateTo('settings')" title="Settings">
+            <i class="fas fa-cog"></i>
+            <!-- ⚙️ -->
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - User Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="profile-container">
+        <!-- BACK BUTTON -->
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i> Back</button>
+
+        <!-- PROFILE CONTENT -->
+        <div class="profile-card">
+            <!-- HEADER SECTION -->
+            <div class="profile-header">
+                <div class="profile-avatar-large">
+                    <span class="avatar-text large">Dr. S</span>
+                    <span class="online-status large"></span>
+                </div>
+
+                <!-- PROFILE INFO -->
+                <div class="profile-info-main">
+                    <h1>Dr. Layomi</h1>
+                    <p class="profession-badge"><i class="fas fa-user-md"></i> Medical Doctor (MD)</p>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> San Francisco, California, USA</p>
+                    <p class="experience"><i class="fas fa-briefcase"></i> Experience: 12 years</p>
+                    <p class="rating"><i class="fas fa-star"></i> 4.8/5.0 (245 reviews)</p>
+                    <p class="status-online"><i class="fas fa-circle"></i> Online • Last seen 2 mins ago</p>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="profile-action-buttons">
+                    <!-- MESSAGE BUTTON -->
+                    <!-- NAVIGATES TO: chat.html with this doctor -->
+                    <!-- HOW IT WORKS: Clicking this opens the chat with this doctor -->
+                    <button class="action-btn primary-btn" onclick="startChat()">
+                        <i class="fas fa-comment"></i> Message
+                    </button>
+
+                    <!-- VOICE CALL BUTTON -->
+                    <!-- CONNECTS TO: WebRTC audio system -->
+                    <button class="action-btn" onclick="initiateVoiceCall()">
+                        <i class="fas fa-phone"></i> Voice Call
+                    </button>
+
+                    <!-- VIDEO CALL BUTTON -->
+                    <!-- CONNECTS TO: WebRTC video system -->
+                    <button class="action-btn" onclick="initiateVideoCall()">
+                        <i class="fas fa-video"></i> Video Call
+                    </button>
+
+                    <!-- MORE OPTIONS -->
+                    <button class="action-btn" onclick="toggleProfileMenu()">
+                        <i class="fas fa-ellipsis-v"></i> More
+                    </button>
+
+                    <div class="profile-menu hidden" id="profileMenu">
+                        <!-- ADD CONTACT BUTTON -->
+                        <button onclick="addToContacts()"><i class="fas fa-star"></i> Add to Contacts</button>
+                        <!-- REPORT BUTTON - IMPORTANT FOR SAFETY -->
+                        <!-- SHOWS: Options to report inappropriate behavior, spam, harassment, etc. -->
+                        <!-- HOW IT WORKS: If someone is behaving badly, you can report them and the admin will review it -->
+                        <button onclick="reportUser()" class="danger-option"><i class="fas fa-exclamation-triangle"></i> Report User</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="switchTab('about')">About</button>
+                <button class="tab-btn" onclick="switchTab('specializations')">Specializations</button>
+                <button class="tab-btn" onclick="switchTab('availability')">Availability</button>
+                <button class="tab-btn" onclick="switchTab('reviews')">Reviews</button>
+            </div>
+
+            <!-- TAB CONTENT: ABOUT -->
+            <section class="tab-content active" id="aboutTab">
+                <h2>About</h2>
+                <div class="about-section">
+                    <h3>Bio</h3>
+                    <p>
+                        Dr. Heritage is a board-certified Medical Doctor with 12 years of experience in 
+                        internal medicine and preventive healthcare. She specializes in managing chronic conditions 
+                        and helping patients achieve optimal wellness through lifestyle changes and evidence-based 
+                        medical treatment.
+                    </p>
+                </div>
+
+                <div class="about-section">
+                    <h3>Education & Credentials</h3>
+                    <ul class="credentials-list">
+                        <li>MD from University of California, San Francisco (2014)</li>
+                        <li>Residency in Internal Medicine - Stanford Hospital (2017)</li>
+                        <li>Board Certification: American Board of Internal Medicine</li>
+                        <li>Fellowship: Preventive Medicine - Harvard Medical School (2019)</li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h3>Languages Spoken</h3>
+                    <div class="languages-list">
+                        <span class="language-badge">English</span>
+                        <span class="language-badge">Spanish</span>
+                        <span class="language-badge">Mandarin</span>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3>Insurance Accepted</h3>
+                    <ul class="insurance-list">
+                        <li>Blue Cross Blue Shield</li>
+                        <li>Aetna</li>
+                        <li>United Healthcare</li>
+                        <li>Medicare</li>
+                        <li>Self-pay</li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h3>Office Information</h3>
+                    <p><strong>Address:</strong> 500 Medical Plaza Drive, Suite 200, San Francisco, CA 94118</p>
+                    <p><strong>Phone:</strong> (415) 555-0123</p>
+                    <p><strong>Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM</p>
+                    <p><strong>Accepts Walk-ins:</strong> No (Appointment only)</p>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: SPECIALIZATIONS -->
+            <section class="tab-content hidden" id="specializationsTab">
+                <h2>Specializations & Services</h2>
+                
+                <div class="specialization-item">
+                    <h3>Primary Care & General Medicine</h3>
+                    <p>Comprehensive health management for overall wellness</p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Chronic Disease Management</h3>
+                    <p>Treatment and monitoring of:
+                        <ul>
+                            <li>Diabetes (Type 1 & 2)</li>
+                            <li>Hypertension (High Blood Pressure)</li>
+                            <li>Hyperlipidemia (High Cholesterol)</li>
+                            <li>Asthma</li>
+                            <li>COPD</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Preventive Medicine</h3>
+                    <p>Annual checkups, health screenings, and wellness planning</p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Cardiovascular Health</h3>
+                    <p>Heart health assessment and hypertension management</p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Weight Management</h3>
+                    <p>Personalized diet and exercise programs</p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Vaccinations</h3>
+                    <p>All routine and travel vaccinations</p>
+                </div>
+
+                <div class="specialization-item">
+                    <h3>Telemedicine Consultations</h3>
+                    <p>Video and phone consultations for convenience</p>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: AVAILABILITY -->
+            <section class="tab-content hidden" id="availabilityTab">
+                <h2>Appointment Availability</h2>
+                
+                <div class="availability-info">
+                    <p class="info-note">Next available appointment: Tomorrow at 10:30 AM</p>
+                </div>
+
+                <!-- WEEKLY SCHEDULE -->
+                <div class="schedule-grid">
+                    <div class="schedule-day">
+                        <h3>Monday</h3>
+                        <div class="time-slots">
+                            <button class="time-slot available" onclick="bookAppointment('Mon', '9:00 AM')">9:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Mon', '10:00 AM')">10:00 AM</button>
+                            <button class="time-slot booked">11:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Mon', '2:00 PM')">2:00 PM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Mon', '3:00 PM')">3:00 PM</button>
+                        </div>
+                    </div>
+
+                    <div class="schedule-day">
+                        <h3>Tuesday</h3>
+                        <div class="time-slots">
+                            <button class="time-slot available" onclick="bookAppointment('Tue', '9:00 AM')">9:00 AM</button>
+                            <button class="time-slot booked">10:00 AM</button>
+                            <button class="time-slot booked">11:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Tue', '2:00 PM')">2:00 PM</button>
+                        </div>
+                    </div>
+
+                    <div class="schedule-day">
+                        <h3>Wednesday</h3>
+                        <div class="time-slots">
+                            <button class="time-slot available" onclick="bookAppointment('Wed', '10:00 AM')">10:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Wed', '11:00 AM')">11:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Wed', '3:00 PM')">3:00 PM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Wed', '4:00 PM')">4:00 PM</button>
+                        </div>
+                    </div>
+
+                    <div class="schedule-day">
+                        <h3>Thursday</h3>
+                        <div class="time-slots">
+                            <button class="time-slot booked">9:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Thu', '10:00 AM')">10:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Thu', '11:00 AM')">11:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Thu', '2:00 PM')">2:00 PM</button>
+                        </div>
+                    </div>
+
+                    <div class="schedule-day">
+                        <h3>Friday</h3>
+                        <div class="time-slots">
+                            <button class="time-slot available" onclick="bookAppointment('Fri', '9:00 AM')">9:00 AM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Fri', '10:00 AM')">10:00 AM</button>
+                            <button class="time-slot booked">1:00 PM</button>
+                            <button class="time-slot available" onclick="bookAppointment('Fri', '3:00 PM')">3:00 PM</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="availability-note">
+                    <p><i class="fas fa-lightbulb"></i> <strong>Telemedicine Available:</strong> Video appointments available for most time slots</p>
+                </p>
+            </section>
+
+            <!-- TAB CONTENT: REVIEWS -->
+            <section class="tab-content hidden" id="reviewsTab">
+                <h2>Patient Reviews & Ratings</h2>
+
+                <div class="reviews-summary">
+                    <div class="rating-box">
+                        <p class="big-rating">4.8</p>
+                        <p class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></p>
+                        <p>Based on 245 reviews</p>
+                    </div>
+                </div>
+
+                <div class="reviews-list">
+                    <div class="review-item">
+                        <div class="review-header">
+                            <h4>Ekundayo</h4>
+                            <p class="review-date">2 weeks ago</p>
+                        </div>
+                        <p class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></p>
+                        <p class="review-title">Excellent Care and Very Professional</p>
+                        <p class="review-text">
+                            Dr. paul took the time to understand my concerns and provided very thorough 
+                            explanations. She's knowledgeable and caring. Highly recommended!
+                        </p>
+                        <p class="review-helpful"><i class="fas fa-thumbs-up"></i> 15 people found this helpful</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-header">
+                            <h4>Maria Garcia</h4>
+                            <p class="review-date">1 month ago</p>
+                        </div>
+                        <p class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></p>
+                        <p class="review-title">Great Doctor, Very Attentive</p>
+                        <p class="review-text">
+                            Had my annual checkup with Dr. paul. he's very thorough and answers all questions 
+                            patiently. The office staff is also very friendly.
+                        </p>
+                        <p class="review-helpful"><i class="fas fa-thumbs-up"></i> 8 people found this helpful</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-header">
+                            <h4>Robert Chen</h4>
+                            <p class="review-date">2 months ago</p>
+                        </div>
+                        <p class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></p>
+                        <p class="review-title">Professional and Knowledgeable</p>
+                        <p class="review-text">
+                            Dr. paul helped me manage my hypertension effectively. Appointments are usually on 
+                            time and the treatment has been working well.
+                        </p>
+                        <p class="review-helpful"><i class="fas fa-thumbs-up"></i> 5 people found this helpful</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-header">
+                            <h4>Sarah Williams</h4>
+                            <p class="review-date">3 months ago</p>
+                        </div>
+                        <p class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></p>
+                        <p class="review-title">Changed My Life</p>
+                        <p class="review-text">
+                            With Dr. Smith's guidance and preventive medicine approach, I've made significant 
+                            lifestyle changes and feel much healthier. Worth every visit!
+                        </p>
+                        <p class="review-helpful"><i class="fas fa-thumbs-up"></i> 22 people found this helpful</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- REPORT USER MODAL -->
+    <!-- IMPORTANT: This is the reporting system for safety and abuse prevention -->
+    <!-- HOW IT WORKS: If someone is harassing you, being inappropriate, or breaking rules, you can report them -->
+    <div class="modal hidden" id="reportModal">
+        <div class="modal-content">
+            <h3>Report User</h3>
+            <p>Help us keep the community safe. Please tell us what's wrong.</p>
+
+            <form onsubmit="submitReport(event)">
+                <div class="input-group">
+                    <label for="reportReason">Reason for Report *</label>
+                    <select id="reportReason" required onchange="updateReportReasonDetails()" title="Select Report Reason">
+                        <option value="">Select a reason...</option>
+                        <option value="harassment"><i class="fas fa-ban"></i> Harassment or Bullying</option>
+                        <option value="inappropriate"><i class="fas fa-exclamation-circle"></i> Inappropriate Content or Behavior</option>
+                        <option value="spam"><i class="fas fa-envelope"></i> Spam or Scam</option>
+                        <option value="fake"><i class="fas fa-mask"></i> Fake Profile</option>
+                        <option value="professional"><i class="fas fa-stethoscope"></i> Unprofessional Conduct</option>
+                        <option value="abuse"><i class="fas fa-fist-raised"></i> Abuse or Threats</option>
+                        <option value="other"><i class="fas fa-circle-question"></i> Other</option>
+                    </select>
+                </div>
+
+                <!-- DETAILED REASON -->
+                <div class="input-group">
+                    <label>Describe the Issue *</label>
+                    <textarea 
+                        id="reportDescription" 
+                        placeholder="Please provide details about what happened..."
+                        required
+                    ></textarea>
+                    <small>Be specific - this helps us investigate better</small>
+                </div>
+
+                <!-- EVIDENCE/ATTACHMENTS -->
+                <div class="input-group">
+                    <label for="reportAttachment">Attach Evidence (Screenshots, Messages)</label>
+                    <input type="file" id="reportAttachment" accept="image/*" title="Attach Evidence">
+                    <small>You can attach screenshots or images showing the issue</small>
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="input-group">
+                    <label for="reportEmail">Your Email (for follow-up)</label>
+                    <input type="email" id="reportEmail" required title="Email Address">
+                    <small>We'll use this to contact you about the investigation</small>
+                </div>
+
+                <!-- ANONYMOUS OPTION -->
+                <div class="input-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reportAnonymous">
+                        Report anonymously (we won't show your name)
+                    </label>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <!-- CONNECTS TO: Report management system in Django -->
+                <!-- HOW IT WORKS: Your report is sent to administrators who review it and take appropriate action -->
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn danger-btn"><i class="fas fa-triangle-exclamation"></i> Submit Report</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="closeModal('reportModal')">Cancel</button>
+                </div>
+            </form>
+
+            <div class="report-info">
+                <p>
+                    <strong><i class="fas fa-info-circle"></i> Important:</strong> All reports are reviewed by our moderation team. 
+                    False reports may result in action against your account. We take safety seriously.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOK APPOINTMENT MODAL -->
+    <div class="modal hidden" id="bookAppointmentModal">
+        <div class="modal-content">
+            <h3>Book Appointment with Dr. Sarah Smith</h3>
+            <!-- CONNECTS TO: Appointment scheduling and notification system -->
+            <!-- HOW IT WORKS: The doctor will get a notification and can accept or decline your appointment request -->
+            <form onsubmit="confirmAppointmentBooking(event)">
+                <div class="input-group">
+                    <label for="selectedDateTime">Selected Date & Time</label>
+                    <input type="text" id="selectedDateTime" readonly title="Selected DateTime">
+                </div>
+
+                <div class="input-group">
+                    <label for="appointmentType">Appointment Type</label>
+                    <select id="appointmentType" required title="Select Appointment Type">
+                        <option>General Consultation</option>
+                        <option>Follow-up Visit</option>
+                        <option>Annual Checkup</option>
+                        <option>Specific Concern</option>
+                        <option>Second Opinion</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="appointmentMethod">Appointment Method</label>
+                    <select id="appointmentMethod" required title="Select Appointment Method">
+                        <option>In-Person</option>
+                        <option>Video Call</option>
+                        <option>Phone Call</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Concern / Reason for Visit</label>
+                    <textarea placeholder="Describe your symptoms or reason for visit..." required></textarea>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn primary-btn">Confirm Booking</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="closeModal('bookAppointmentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

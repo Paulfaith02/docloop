@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="settings-app-container">
+        <!-- HEADER -->
+        <header class="settings-header">
+            <h1><i class="fas fa-cog"></i> Settings</h1>
+        </header>
+
+        <!-- SETTINGS CONTENT -->
+        <main class="settings-main">
+            <!-- NOTIFICATIONS SECTION -->
+            <section class="settings-section">
+                <h2><i class="fas fa-bell"></i> Notifications</h2>
+                
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="enableNotifications">Enable Notifications</label>
+                        <p>Receive message and appointment notifications</p>
+                    </div>
+                    <input type="checkbox" id="enableNotifications" class="toggle-switch" checked onchange="saveSetting('notifications', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="notificationSound">Notification Sound</label>
+                        <p>Play sound when receiving messages</p>
+                    </div>
+                    <input type="checkbox" id="notificationSound" class="toggle-switch" checked onchange="saveSetting('notificationSound', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="notificationVibration">Vibration</label>
+                        <p>Vibrate on mobile devices when receiving messages</p>
+                    </div>
+                    <input type="checkbox" id="notificationVibration" class="toggle-switch" checked onchange="saveSetting('notificationVibration', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="doNotDisturbTime">Do Not Disturb Time</label>
+                        <p>Set quiet hours when notifications are muted</p>
+                    </div>
+                    <input type="time" id="doNotDisturbTime" class="settings-input" onchange="saveSetting('doNotDisturbTime', this.value)">
+                </div>
+            </section>
+
+            <!-- PRIVACY & SECURITY SECTION -->
+            <section class="settings-section">
+                <h2><i class="fas fa-lock"></i> Privacy & Security</h2>
+                
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="readReceipts">Read Receipts</label>
+                        <p>Show when you've read messages</p>
+                    </div>
+                    <input type="checkbox" id="readReceipts" class="toggle-switch" checked onchange="saveSetting('readReceipts', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="lastSeen">Show Last Seen</label>
+                        <p>Let others see when you last used the app</p>
+                    </div>
+                    <input type="checkbox" id="lastSeen" class="toggle-switch" checked onchange="saveSetting('lastSeen', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="onlineStatus">Show Online Status</label>
+                        <p>Let others see when you're online</p>
+                    </div>
+                    <input type="checkbox" id="onlineStatus" class="toggle-switch" checked onchange="saveSetting('onlineStatus', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="blockList">Blocked Contacts</label>
+                        <p>Manage your blocked contacts list</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="viewBlockedContacts()">
+                        <i class="fas fa-list"></i> View List
+                    </button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Two-Factor Authentication</label>
+                        <p>Add an extra layer of security to your account</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="enableTwoFactor()">
+                        <i class="fas fa-shield-alt"></i> Enable
+                    </button>
+                </div>
+            </section>
+
+            <!-- ACCOUNT SECTION -->
+            <section class="settings-section">
+                <h2><i class="fas fa-user-circle"></i> Account</h2>
+                
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Phone Number</label>
+                        <p id="userPhone">+234 (***) *** **89</p>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Email Address</label>
+                        <p id="userEmail">user@medic***.com</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="changeEmail()">
+                        <i class="fas fa-edit"></i> Change
+                    </button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Password</label>
+                        <p>Change your account password</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="changePassword()">
+                        <i class="fas fa-key"></i> Change
+                    </button>
+                </div>
+            </section>
+
+            <!-- APP SECTION -->
+            <section class="settings-section">
+                <h2><i class="fas fa-info-circle"></i> App</h2>
+                
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>App Version</label>
+                        <p>1.0.0</p>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="autoUpdate">Auto-Update</label>
+                        <p>Automatically update the app when new versions are available</p>
+                    </div>
+                    <input type="checkbox" id="autoUpdate" class="toggle-switch" checked onchange="saveSetting('autoUpdate', this.checked)">
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label for="storageUsage">Storage Usage</label>
+                        <p>Clear cached data and messages</p>
+                    </div>
+                    <button class="settings-action-btn danger-btn" onclick="clearCache()">
+                        <i class="fas fa-trash"></i> Clear Cache
+                    </button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>About MedicChat</label>
+                        <p>Learn more about our app and services</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="showAbout()">
+                        <i class="fas fa-question-circle"></i> About Us
+                    </button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Privacy Policy</label>
+                        <p>Read our privacy policy and terms of service</p>
+                    </div>
+                    <button class="settings-action-btn" onclick="showPrivacyPolicy()">
+                        <i class="fas fa-file-contract"></i> View Policy
+                    </button>
+                </div>
+            </section>
+
+            <!-- DANGER ZONE -->
+            <section class="settings-section danger-zone">
+                <h2><i class="fas fa-exclamation-triangle"></i> <!-- ⚠️ --> Danger Zone</h2>
+                
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Logout</label>
+                        <p>Sign out from all devices</p>
+                    </div>
+                    <button class="settings-action-btn danger-btn" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <label>Delete Account</label>
+                        <p>Permanently delete your account and all data</p>
+                    </div>
+                    <button class="settings-action-btn danger-btn" onclick="deleteAccount()">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <!-- SHOWS: Chat, Health, and Settings tabs on mobile screens -->
+    <!-- HIDDEN: On laptop/tablet screens -->
+    <nav class="mobile-bottom-nav">
+        <button class="nav-btn" onclick="navigateTo('chat')" title="Messages">
+            <i class="fas fa-comments"></i>
+            <!-- 💬 -->
+            <span>Messages</span>
+        </button>
+        <button class="nav-btn" onclick="navigateTo('health')" title="Health">
+            <i class="fas fa-heart"></i>
+            <!-- ❤️ -->
+            <span>Health</span>
+        </button>
+        <button class="nav-btn active" onclick="navigateTo('settings')" title="Settings">
+            <i class="fas fa-cog"></i>
+            <!-- ⚙️ -->
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

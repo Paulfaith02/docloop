@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - Messages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="chat-app-container">
+        <!-- SIDEBAR - CONVERSATIONS LIST -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Messages</h2>
+                <!-- NEW CHAT BUTTON -->
+                <!-- CONNECTS TO: directory.html for finding doctors/professionals -->
+                <!-- HOW IT WORKS: When you click this button, it shows you a list of doctors so you can start chatting with them -->
+                <button class="new-chat-btn" onclick="openDirectory()">
+                    <i class="fas fa-pen"></i> New Chat
+                </button>
+            </div>
+
+            <!-- SEARCH CONVERSATIONS -->
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchConversations"
+                    placeholder="Search conversations..."
+                    onkeyup="filterConversations()"
+                >
+            </div>
+
+            <!-- CONVERSATIONS LIST -->
+            <div class="conversations-list" id="conversationsList">
+                <!-- Individual conversation items will be added here by JavaScript -->
+                <!-- Each shows: Doctor/Professional name, their avatar, last message, unread count -->
+                <div class="conversation-item active" onclick="openChat(1)">
+                    <div class="conversation-avatar">
+                        <span class="avatar-text">Dr. H</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="conversation-info">
+                        <div class="conversation-header">
+                            <h3>Dr. Heritage</h3>
+                            <span class="time">2:30 PM</span>
+                        </div>
+                        <p class="last-message">Thanks for reaching out, how can I help?</p>
+                        <span class="unread-badge">2</span>
+                    </div>
+                </div>
+
+                <div class="conversation-item" onclick="openChat(2)">
+                    <div class="conversation-avatar">
+                        <span class="avatar-text">Dr. P</span>
+                    </div>
+                    <div class="conversation-info">
+                        <div class="conversation-header">
+                            <h3>Dr. Paulfaith</h3>
+                            <span class="time">Yesterday</span>
+                        </div>
+                        <p class="last-message">Your prescription is ready</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-area">
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <div class="chat-avatar">
+                        <span class="avatar-text">Dr. L</span>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="chat-header-info">
+                        <h2>Dr. Layomi</h2>
+                        <p class="online-text">Online • Last seen 2 mins ago</p>
+                    </div>
+                </div>
+
+                <div class="chat-header-actions">
+                    <!-- VOICE CALL BUTTON -->
+                    <!-- CONNECTS TO: WebRTC audio streaming system -->
+                    <!-- HOW IT WORKS: When you click this button, it makes a phone call to the doctor through the internet -->
+                    <button class="header-btn voice-call-btn" onclick="startVoiceCall()" title="Voice Call">
+                        <i class="fas fa-phone"></i>
+                    </button>
+
+                    <!-- VIDEO CALL BUTTON -->
+                    <!-- CONNECTS TO: WebRTC video streaming system -->
+                    <!-- HOW IT WORKS: When you click this button, it starts a video call so you can see each other face-to-face -->
+                    <button class="header-btn video-call-btn" onclick="startVideoCall()" title="Video Call">
+                        <i class="fas fa-video"></i>
+                    </button>
+
+                    <!-- INFO/PROFILE BUTTON -->
+                    <!-- NAVIGATES TO: profile.html with this user's information -->
+                    <!-- HOW IT WORKS: When you click this button, you see the doctor's full profile where you can also report them if needed -->
+                    <button class="header-btn info-btn" onclick="openUserProfile()" title="View Profile">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+
+                    <!-- MORE OPTIONS MENU -->
+                    <button class="header-btn menu-btn" onclick="toggleChatMenu()" title="More options">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="chat-menu hidden" id="chatMenu">
+                        <button onclick="blockUser()"><i class="fas fa-ban"></i> Block User</button>
+                        <button onclick="muteNotifications()"><i class="fas fa-bell-slash"></i> Mute Notifications</button>
+                        <button onclick="clearChat()"><i class="fas fa-trash"></i> Clear Chat</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES DISPLAY AREA -->
+            <!-- IMPORTANT: This area has FIXED HEIGHT with SCROLL to prevent enlargement when typing -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be displayed here -->
+                <!-- Each message shows: sender name, avatar, message text, timestamp, and edit/delete buttons -->
+
+                <!-- EXAMPLE MESSAGE - RECEIVED -->
+                <div class="message-group received">
+                    <div class="message-item">
+                        <div class="message-avatar">
+                            <span class="avatar-text">Dr. S</span>
+                        </div>
+                        <div class="message-bubble received-message">
+                            <p>Hi! How are you feeling today?</p>
+                            <span class="message-time">2:28 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXAMPLE MESSAGE - SENT -->
+                <div class="message-group sent">
+                    <div class="message-item">
+                        <div class="message-bubble sent-message">
+                            <p>I'm doing better, thanks for checking up</p>
+                            <span class="message-time">2:29 PM</span>
+                        </div>
+                    </div>
+                    <!-- MESSAGE ACTION BUTTONS -->
+                    <!-- SHOWS: Edit and Delete options for your own messages -->
+                    <div class="message-actions">
+                        <button class="edit-msg-btn" onclick="editMessage(this)" title="Edit"><i class="fas fa-edit"></i></button>
+                        <button class="delete-msg-btn" onclick="deleteMessage(this)" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT AREA (FIXED AT BOTTOM) -->
+            <!-- IMPORTANT: This is positioned FIXED so screen doesn't enlarge when you type -->
+            <div class="chat-input-area">
+                <!-- ATTACHMENT BUTTON -->
+                <!-- CONNECTS TO: File upload system -->
+                <!-- HOW IT WORKS: Click to attach photos, documents, or files to your message -->
+                <button class="attach-btn" onclick="attachFile()" title="Attach File">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+
+                <!-- MESSAGE INPUT TEXT FIELD -->
+                <!-- IMPORTANT: Has max-height to prevent it from growing too large -->
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input"
+                        placeholder="Type your message here..."
+                        rows="1"
+                        onkeypress="handleMessageKeyPress(event)"
+                        onkeyup="autoResizeInput()"
+                    ></textarea>
+                </div>
+
+                <!-- EMOJI BUTTON -->
+                <!-- CONNECTS TO: Emoji picker -->
+                <!-- HOW IT WORKS: Click to add fun emojis to your messages -->
+                <button class="emoji-btn" onclick="showEmojiPicker()" title="Emoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+
+                <!-- SEND BUTTON -->
+                <!-- CONNECTS TO: Message sending system in Python Django -->
+                <!-- HOW IT WORKS: When you click this button, your message is sent to the doctor -->
+                <button class="send-btn" onclick="sendMessage()" title="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- DELETE MESSAGE MODAL -->
+    <!-- SHOWS: Options to delete message for everyone or just for you -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal-content small-modal">
+            <h3>Delete Message?</h3>
+            <p>What would you like to do?</p>
+            <div class="modal-buttons">
+                <!-- DELETE FOR EVERYONE OPTION -->
+                <!-- CONNECTS TO: Backend message deletion system -->
+                <!-- HOW IT WORKS: Removes the message completely for everyone in the chat -->
+                <button class="modal-btn danger-btn" onclick="deleteForEveryone()">
+                    <i class="fas fa-trash"></i> Delete for Everyone
+                </button>
+
+                <!-- DELETE FOR ME ONLY OPTION -->
+                <!-- HOW IT WORKS: Only removes the message from your view, but others can still see it -->
+                <button class="modal-btn warning-btn" onclick="deleteForMe()">
+                    <i class="fas fa-eye-slash"></i> Delete for Me
+                </button>
+
+                <button class="modal-btn cancel-btn" onclick="closeModal('deleteModal')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MESSAGE MODAL -->
+    <div class="modal hidden" id="editModal">
+        <div class="modal-content">
+            <h3>Edit Message</h3>
+            <textarea id="editMessageInput" placeholder="Edit your message..."></textarea>
+            <div class="modal-buttons">
+                <button class="modal-btn save-btn" onclick="saveEditMessage()">
+                    <i class="fas fa-check"></i> Save Changes
+                </button>
+                <button class="modal-btn cancel-btn" onclick="closeModal('editModal')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOICE CALL MODAL -->
+    <!-- CONNECTS TO: WebRTC audio system -->
+    <!-- HOW IT WORKS: Shows the doctor you're calling with call controls like mute, speaker, and end call -->
+    <div class="modal hidden" id="voiceCallModal">
+        <div class="modal-content call-modal">
+            <div class="call-header">
+                <h2>Voice Call</h2>
+                <button class="close-btn" onclick="endVoiceCall()">✕</button>
+            </div>
+            <div class="call-content">
+                <div class="call-avatar">
+                    <span class="avatar-text large">Dr. H</span>
+                </div>
+                <h3 id="callName">Dr. Heritage</h3>
+                <p id="callDuration">Calling...</p>
+            </div>
+            <div class="call-controls">
+                <button class="call-control-btn mute-btn" onclick="toggleMicrophone()" title="Mute">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="call-control-btn speaker-btn" onclick="toggleSpeaker()" title="Speaker">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="call-control-btn end-call-btn" onclick="endVoiceCall()" title="End Call">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO CALL MODAL -->
+    <!-- CONNECTS TO: WebRTC video system -->
+    <!-- HOW IT WORKS: Shows video of both people with controls to mute, turn off camera, and end call -->
+    <div class="modal hidden" id="videoCallModal">
+        <div class="modal-content call-modal">
+            <div class="call-header">
+                <h2>Video Call</h2>
+                <button class="close-btn" onclick="endVideoCall()">✕</button>
+            </div>
+            <div class="video-grid">
+                <!-- OTHER PERSON'S VIDEO -->
+                <video id="remoteVideo" class="video-element"></video>
+                <!-- YOUR VIDEO -->
+                <video id="localVideo" class="video-element small-video" muted></video>
+            </div>
+            <div class="call-controls">
+                <button class="call-control-btn mute-btn" onclick="toggleVideoMicrophone()" title="Mute">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="call-control-btn camera-btn" onclick="toggleCamera()" title="Turn off Camera">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="call-control-btn screen-share-btn" onclick="shareScreen()" title="Share Screen">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                <button class="call-control-btn end-call-btn" onclick="endVideoCall()" title="End Call">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVITE USER MODAL -->
+    <!-- CONNECTS TO: User directory and invitation system -->
+    <!-- HOW IT WORKS: When you invite someone, they get a notification and can choose to join the group chat -->
+    <div class="modal hidden" id="inviteModal">
+        <div class="modal-content">
+            <h3>Invite to Group</h3>
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="inviteSearch"
+                    placeholder="Search doctors or professionals..."
+                    onkeyup="filterInviteList()"
+                >
+            </div>
+            <div class="invite-list" id="inviteList">
+                <!-- Doctors/professionals will be listed here -->
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel-btn" onclick="closeModal('inviteModal')">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <!-- SHOWS: Chat, Health, and Settings tabs on mobile screens -->
+    <!-- HIDDEN: On laptop/tablet screens -->
+    <nav class="mobile-bottom-nav">
+        <button class="nav-btn active" onclick="navigateTo('chat')" title="Messages">
+            <i class="fas fa-comments"></i>
+            <span>Messages</span>
+        </button>
+        <button class="nav-btn" onclick="navigateTo('health')" title="Health">
+            <i class="fas fa-heart"></i>
+            <span>Health</span>
+        </button>
+        <button class="nav-btn" onclick="navigateTo('settings')" title="Settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

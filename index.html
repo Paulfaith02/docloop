@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicChat - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <!-- LOGO SECTION -->
+            <div class="logo-section">
+                <i class="fas fa-hospital"></i>
+                <h1>MedicChat</h1>
+                <p>Connect with Medical Professionals</p>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="login-form">
+                <!-- EMAIL INPUT -->
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="paulfaith@gmail.com"
+                        required
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- PASSWORD INPUT -->
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <!-- SHOW/HIDE PASSWORD BUTTON -->
+                        <button type="button" class="show-password-btn" onclick="togglePassword()" title="Show/Hide Password">
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- REMEMBER ME & FORGOT PASSWORD -->
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password-link">Forgot Password?</a>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <!-- CONNECTS TO: Python Django Backend - /api/login/ endpoint -->
+                <!-- HOW IT WORKS: When you click this button, it sends your email and password to the backend to verify if you are a real user -->
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+            </form>
+
+            <!-- DIVIDER -->
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <!-- SOCIAL LOGIN BUTTONS -->
+            <!-- CONNECTS TO: Google OAuth & Facebook OAuth (for later) -->
+            <!-- HOW IT WORKS: These buttons let you login using your Google or Facebook account instead of creating a new password -->
+            <div class="social-login">
+                <button type="button" class="social-btn google-btn" onclick="loginWithGoogle()">
+
+                    <i class="fab fa-google"></i> Login with Google
+                </button>
+                <button type="button" class="social-btn facebook-btn" onclick="loginWithFacebook()">
+
+                    <i class="fab fa-facebook-f"></i> Login with Facebook
+                </button>
+            </div>
+
+            <!-- REGISTER LINK -->
+            <!-- NAVIGATES TO: register.html page -->
+            <!-- HOW IT WORKS: When you click this link, it takes you to the registration page where you can create a new account -->
+            <div class="register-section">
+                <p>Don't have an account? <a href="register.html" class="register-link">Register here</a></p>
+            </div>
+        </div>
+
+        <!-- BACKGROUND DECORATION -->
+        <div class="decoration-circle"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
